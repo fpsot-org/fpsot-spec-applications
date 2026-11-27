@@ -78,7 +78,7 @@ A later case specification may hold the case that a submitted file opens.
 
 == CloudEvents
 
-The events of APP-088 are link:https://github.com/cloudevents/spec/blob/fc1f6f31f5f011a72183f1bcea20c987cb683ade/cloudevents/spec.md[CloudEvents 1.0.2] events, as API-100 sets.
+The events of APP-088 are link:https://raw.githubusercontent.com/cloudevents/spec/fc1f6f31f5f011a72183f1bcea20c987cb683ade/cloudevents/spec.md[CloudEvents 1.0.2] events, as API-100 sets.
 Their `subject` is the id of the file, so a consumer can filter events without reading their data.
 
 == References
@@ -92,7 +92,7 @@ Their `subject` is the id of the file, so a consumer can filter events without r
 * link:https://github.com/govuk-forms/forms-runner/tree/d6524d6c285e3a64231633918bf21ee01e46491d/[GOV.UK Forms, forms-runner], commit d6524d6, 2026-11-23.
 * link:https://vng-realisatie.github.io/gemma-zaken/standaard/[ZGW API standards], VNG Realisatie, release of September 2026, read 2026-11-23. link:https://web.archive.org/web/20261126210311/https://vng-realisatie.github.io/gemma-zaken/standaard/[Archived copy]
 * link:https://www.rfc-editor.org/info/rfc9530[RFC 9530, Digest Fields], IETF, 2024-02. link:https://web.archive.org/web/20261107090504/https://www.rfc-editor.org/info/rfc9530/[Archived copy]
-* link:https://github.com/cloudevents/spec/blob/fc1f6f31f5f011a72183f1bcea20c987cb683ade/cloudevents/spec.md[CloudEvents, version 1.0.2], CNCF, 2022-02-06, tag ce@v1.0.2 at commit fc1f6f3.
+* link:https://raw.githubusercontent.com/cloudevents/spec/fc1f6f31f5f011a72183f1bcea20c987cb683ade/cloudevents/spec.md[CloudEvents, version 1.0.2], CNCF, 2022-02-06, tag ce@v1.0.2 at commit fc1f6f3.
 
 == Document history
 

@@ -6,6 +6,12 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-27
+
+### Fixed
+
+- Links to source files on GitHub point to their raw copies at the same pinned commit, which link checks can fetch.
+
 ## [0.1.0] - 2026-11-26
 
 ### Added
@@ -38,5 +44,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - How articles 21.4 and 21.6 of the Charter of the French language apply to applications under article 21.9 is to be verified.
 - The generated forms of the model under DMO-014 and DMO-015, and the `model/examples/` folder of DMO-017, are deferred to the conformance suite.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-applications/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-applications/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/fpsot-org/fpsot-spec-applications/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-applications/releases/tag/v0.1.0
