@@ -128,8 +128,8 @@ The front end tells the applicant before a file closes, under APP-081.
 === Informative
 
 * link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative], RLRQ, c. J-3, articles 4 to 6, LégisQuébec, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy]
-* link:https://github.com/demarche-numerique/demarche.numerique.gouv.fr/blob/45f9ede2ada6cde5f03df822d7c83e3e3a3ab486/app/models/dossier_correction.rb[Démarche Numérique, model of a correction request], release 2026-11-19-02, commit 45f9ede.
-* link:https://github.com/GovStackWorkingGroup/bb-registration/blob/f439f802c93a43a6d2083971e973e88552e04a24/spec/6-functional-requirements.md[GovStack Registration, functional requirements], repository commit f439f80, 2024-12-24.
+* link:https://raw.githubusercontent.com/demarche-numerique/demarche.numerique.gouv.fr/45f9ede2ada6cde5f03df822d7c83e3e3a3ab486/app/models/dossier_correction.rb[Démarche Numérique, model of a correction request], release 2026-11-19-02, commit 45f9ede.
+* link:https://raw.githubusercontent.com/GovStackWorkingGroup/bb-registration/f439f802c93a43a6d2083971e973e88552e04a24/spec/6-functional-requirements.md[GovStack Registration, functional requirements], repository commit f439f80, 2024-12-24.
 
 == Document history
 
