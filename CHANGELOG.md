@@ -6,6 +6,10 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Added
+
+- APP-101: a submission may open a case under the case specification, with the new handoff kind `case`, and a file opens at most one case.
+
 ## [0.1.1] - 2026-11-27
 
 ### Fixed

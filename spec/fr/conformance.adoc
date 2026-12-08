@@ -29,6 +29,9 @@ Le service de réception NE DOIT PAS fixer le statut de paiement d’une demande
 Il NE DOIT PAS fixer le résultat d’une décision.
 Il les lit auprès de leurs responsables.
 
+Un dépôt PEUT aussi ouvrir une affaire selon la spécification sur le traitement des affaires, avec le genre `case`.
+Un dossier NE DOIT PAS ouvrir plus d’une affaire.
+
 L’exemple de l’embarcation de plaisance amorce une demande de paiement et une déclaration à partir d’un seul dépôt.
 Le moteur de frais est alors responsable du paiement, et le registre du permis.
 
@@ -63,4 +66,5 @@ Un organisme peut alors changer de fournisseur sans modifier ses dossiers.
 |===
 |Version |Date |Changement
 |0.1.0 |2026-11-26 |Première version.
+|0.2.0 |DATE |APP-101 : un dépôt peut ouvrir une affaire.
 |===

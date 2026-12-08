@@ -288,5 +288,8 @@ wj(FQ, f); dg = hashlib.sha256(open(FQ, "rb").read()).hexdigest()
 d = rj(QB); d["versions"][0]["formDigest"]["value"] = dg; d["receiptRecords"][0]["formDigest"]["value"] = dg
 d["files"][0]["correspondenceLanguage"] = "en"; d["files"][0]["languageBasis"] = "charter-21-6-foreign-party"; d["acknowledgments"][0]["language"] = "en"; wj(QB, d)'
 
+case_fails file-opens-two-cases 'opens more than one case \(APP-101\)' \
+'d = rj(QB); d["files"][0]["handoffs"].append({"kind": "case", "id": "019c5a00-0032-7000-8000-000000000002"}); wj(QB, d)'
+
 [ $fail -eq 0 ] && echo "PASS: every case"
 exit $fail
