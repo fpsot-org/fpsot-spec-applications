@@ -565,6 +565,8 @@ def check_examples(model, root, profiles, forms, services):
         for h in f.get("handoffs") or []:
             if not UUID.match(h.get("id", "")):
                 fail(where, f"file {fid} hands off {h.get('kind')} with an id that is not a UUID", "APP-101")
+        if sum(1 for h in f.get("handoffs") or [] if h.get("kind") == "case") > 1:
+            fail(where, f"file {fid} opens more than one case", "APP-101")
         fvs = sorted([v for v, _, _ in D["versions"].values() if v.get("fileId") == fid], key=lambda v: v.get("number", 0))
         submitted = any(h.get("state") == "submitted" for h in hist)
         if submitted and not fvs:

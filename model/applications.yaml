@@ -251,7 +251,7 @@ classes:
   Handoff:
     description: "A record that the file started in another specification. APP-101."
     attributes:
-      kind: {range: HandoffKind, required: true, description: "fee-order, filing or decision-record. APP-101."}
+      kind: {range: HandoffKind, required: true, description: "fee-order, filing, decision-record or case. APP-101."}
       id: {range: Uuid, required: true, description: "The id of that record, kept as its owner wrote it. DAT-066."}
 
   FileVersion:
@@ -593,7 +593,7 @@ enums:
     permissible_values: {applicant: {}, representative: {}, staff: {}, service: {}}
   HandoffKind:
     description: "APP-101."
-    permissible_values: {fee-order: {}, filing: {}, decision-record: {}}
+    permissible_values: {fee-order: {}, filing: {}, decision-record: {}, case: {}}
   Channel:
     description: "APP-091."
     permissible_values: {digital: {}, assisted-digital: {}, counter: {}, telephone: {}, paper: {}, email: {}}

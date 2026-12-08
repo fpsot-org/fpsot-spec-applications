@@ -27,6 +27,9 @@ The intake service MUST NOT set the payment status of a fee order or the status 
 It MUST NOT set the result of a decision.
 It reads them from their owners.
 
+A submission MAY also open a case under the case specification, with the kind `case`.
+A file MUST NOT open more than one case.
+
 The pleasure craft example starts both a fee order and a filing from one submission.
 The fee engine then owns the payment, and the register owns the license.
 
@@ -61,4 +64,5 @@ A body can then change its supplier without a change to its files.
 |===
 |Version |Date |Change
 |0.1.0 |2026-11-26 |First version.
+|0.2.0 |2026-12-08 |APP-101: a submission may open one case.
 |===
