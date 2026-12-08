@@ -66,5 +66,5 @@ Un organisme peut alors changer de fournisseur sans modifier ses dossiers.
 |===
 |Version |Date |Changement
 |0.1.0 |2026-11-26 |Première version.
-|0.2.0 |DATE |APP-101 : un dépôt peut ouvrir une affaire.
+|0.2.0 |2026-12-08 |APP-101 : un dépôt peut ouvrir une affaire.
 |===

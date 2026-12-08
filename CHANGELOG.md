@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
 ### Added
 
 - APP-101: a submission may open a case under the case specification, with the new handoff kind `case`, and a file opens at most one case.
@@ -48,6 +50,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - How articles 21.4 and 21.6 of the Charter of the French language apply to applications under article 21.9 is to be verified.
 - The generated forms of the model under DMO-014 and DMO-015, and the `model/examples/` folder of DMO-017, are deferred to the conformance suite.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-applications/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-applications/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-applications/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/fpsot-org/fpsot-spec-applications/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-applications/releases/tag/v0.1.0
