@@ -1,0 +1,18 @@
+{
+  "specversion": "1.0",
+  "id": "019c5a00-00e0-7000-8000-000000000008",
+  "source": "/v1/applications",
+  "type": "org.fpsot.applications.file.changed",
+  "time": "2026-09-08T14:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019c5a00-0001-7000-8000-000000000009",
+  "dataschema": "https://fpsot.org/schemas/applications/events/org.fpsot.applications.file.changed.schema.json",
+  "data": {
+    "fileId": "019c5a00-0001-7000-8000-000000000009",
+    "from": "submitted",
+    "to": "closed",
+    "reason": "closed-as-duplicate",
+    "closureReason": "duplicate",
+    "changedAt": "2026-09-08T14:00:00Z"
+  }
+}

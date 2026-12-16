@@ -2,7 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # Tests examples/check-examples.py: the repository passes, and each broken copy fails
 # for the reason that its case names. Each case copies the files that the check reads,
-# breaks one rule, and expects the check to report that rule.
+# breaks one rule, and expects the check to report that rule. When linkml-validate is on the
+# PATH, the profiles, the forms, the service declarations and the application files are also
+# validated against the LinkML model.
+#
+# FPSOT_EXAMPLE_TOOLS=required, which the action setup-example-tools of fpsot-org/GitHub-Actions
+# sets in CI, makes a missing LinkML, rdflib or pyshacl fail the run. Without it, as on a
+# workstation, the steps that need a missing tool are skipped with a note.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 check="$here/examples/check-examples.py"
@@ -10,8 +16,36 @@ fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+missing=""
+command -v linkml-validate >/dev/null 2>&1 || missing="$missing linkml-validate"
+python3 -c 'import rdflib' >/dev/null 2>&1 || missing="$missing rdflib"
+python3 -c 'import pyshacl' >/dev/null 2>&1 || missing="$missing pyshacl"
+if [ -n "$missing" ] && [ "${FPSOT_EXAMPLE_TOOLS:-}" = required ]; then
+  echo "FAIL: FPSOT_EXAMPLE_TOOLS=required, but these tools are missing:$missing"
+  echo "Install them with the action setup-example-tools of fpsot-org/GitHub-Actions, or unset the variable."
+  exit 1
+fi
+
 if ! python3 -I "$check" "$here"; then
   echo "FAIL: the repository itself does not pass"; fail=1
+fi
+
+# LinkML validation against the model.
+if command -v linkml-validate >/dev/null 2>&1; then
+  lfail=0
+  lv() {
+    local out
+    if ! out=$(linkml-validate -s "$here/model/applications.yaml" -C "$1" "$2" 2>&1); then
+      echo "FAIL: linkml-validate $1 ${2#"$here"/}:"; echo "$out" | head -5; lfail=1
+    fi
+  }
+  for f in "$here"/profiles/*.yaml; do lv ApplicationProfile "$f"; done
+  for f in "$here"/examples/forms/*.json; do lv FormDefinition "$f"; done
+  for f in "$here"/examples/services/*.yaml; do lv ServiceDeclaration "$f"; done
+  for f in "$here"/examples/*/application.json; do lv ApplicationsContainer "$f"; done
+  if [ $lfail -eq 0 ]; then echo "ok: linkml-validate accepts the profiles, the forms, the service declarations and the application files"; else fail=1; fi
+else
+  echo "note: linkml-validate is not installed, so only the structural check runs"
 fi
 
 # setup_case NAME PYTHON: the script runs in a copy of the repository.
@@ -31,6 +65,7 @@ SFB, SQG = 'examples/services/example-federal-benefit.yaml', 'examples/services/
 QC, CF = 'profiles/ca-qc.yaml', 'profiles/ca-federal.yaml'
 FEN, FFR = 'examples/features/en/applications.feature', 'examples/features/fr/applications.feature'
 E1 = 'examples/pleasure-craft/events/receipt-issued.json'
+DU, EC, ED = 'examples/duplicate/application.json', 'examples/information-request/events/file-closed.json', 'examples/duplicate/events/file-closed.json'
 $script") || { echo "FAIL: case $name: the setup script failed"; fail=1; return 1; }
 }
 
@@ -267,7 +302,44 @@ case_fails closed-on-the-request-notice 'distinct from the notice of the request
   'd = rj(IR); n = [n for n in d["notifications"] if n["id"] == "019c5a00-0007-7000-8000-000000000008"][0]; n["deliveryStatus"] = "pending"; del n["failedAt"]
 d["contactAttempts"][0]["notificationId"] = n["id"]; d["contactAttempts"][0]["at"] = n["sentAt"]; wj(IR, d)'
 case_fails closed-on-unconfirmed-same-channel 'neither delivered nor on another channel .* \(APP-057, APP-087\)' \
-  'd = rj(IR); n = [n for n in d["notifications"] if n["id"] == "019c5a00-0007-7000-8000-000000000009"][0]; n["channel"] = "sms"; n["deliveryStatus"] = "pending"; wj(IR, d)'
+  'd = rj(IR); n = [n for n in d["notifications"] if n["id"] == "019c5a00-0007-7000-8000-000000000009"][0]; n["channel"] = "sms"; n["deliveryStatus"] = "sent"; wj(IR, d)'
+case_fails closed-on-pending-other-channel 'contact attempt that the channel has not taken yet \(APP-057, APP-087\)' \
+  'd = rj(IR); n = [n for n in d["notifications"] if n["id"] == "019c5a00-0007-7000-8000-000000000009"][0]; n["deliveryStatus"] = "pending"; wj(IR, d)'
+
+# Closure reasons (APP-030, APP-039, APP-052).
+case_fails closed-without-reason 'moves to closed without a closure reason \(APP-030, APP-039\)' \
+  'd = rj(IR); del d["files"][1]["stateHistory"][-1]["closureReason"]; wj(IR, d)'
+case_fails no-response-without-request 'closed from submitted for no-response: only a file in information-requested closes for no-response, and only for it \(APP-039\)' \
+  'd = rj(DU); h = d["files"][0]["stateHistory"][-1]; h["closureReason"] = "no-response"; del h["duplicateOfFileId"]; wj(DU, d)'
+case_fails duplicate-from-information-requested 'closed from information-requested for duplicate: only a file in information-requested closes for no-response, and only for it \(APP-039\)' \
+  'd = rj(IR); h = d["files"][1]["stateHistory"][-1]; h["closureReason"] = "duplicate"; h["duplicateOfFileId"] = d["files"][0]["id"]; wj(IR, d)'
+case_fails duplicate-without-other-file 'closed as a duplicate without another file of the same subject and program \(APP-039\)' \
+  'd = rj(DU); del d["files"][0]["stateHistory"][-1]["duplicateOfFileId"]; wj(DU, d)'
+case_fails duplicate-of-another-program 'closed as a duplicate without another file of the same subject and program \(APP-039\)' \
+  'd = rj(DU); d["files"][0]["stateHistory"][-1]["duplicateOfFileId"] = "019c5a00-0001-7000-8000-000000000007"; wj(DU, d)'
+case_fails duplicate-closed-by-the-service 'is closed as a duplicate by a service, not by staff \(APP-039, APP-095\)' \
+  'd = rj(DU); a = d["files"][0]["stateHistory"][-1]["actor"]; a["role"] = "service"; wj(DU, d)'
+case_fails inadmissible-without-basis 'closed as inadmissible without the provision or the rule that allows it \(APP-039\)' \
+  'd = rj(DU); h = d["files"][0]["stateHistory"][-1]; h["closureReason"] = "inadmissible"; del h["duplicateOfFileId"]; wj(DU, d)'
+case_fails reason-on-another-move 'moves to submitted with closureReason, which only a move to closed carries \(APP-039\)' \
+  'd = rj(DU); d["files"][0]["stateHistory"][1]["closureReason"] = "duplicate"; wj(DU, d)'
+case_fails abandoned-before-cancelled-deadline 'closed as abandoned before the deadline of cancelled request .* \(APP-039, APP-052, APP-053\)' \
+  'd = rj(IR); f = d["files"][0]; h = f["stateHistory"]; st = h[-2]["actor"]
+h[-1] = {"state": "in-review", "at": "2026-05-26T13:00:00Z", "actor": st, "reason": "request-cancelled", "requestId": "019c5a00-0005-7000-8000-000000000001"}
+h.append({"state": "closed", "at": "2026-05-27T13:00:00Z", "actor": st, "reason": "closed-as-abandoned", "closureReason": "abandoned", "closureBasis": {"uri": "https://www.example.org/program-rules#s4"}})
+f["state"] = "closed"; d["projections"][0]["label"] = "closed"
+q = d["requests"][0]; q["status"] = "cancelled"; q["cancelledAt"] = "2026-05-26T13:00:00Z"; q["cancelReason"] = "no-longer-needed"; del q["resolvedAt"]; del q["resolvedByVersionId"]; wj(IR, d)'
+case_fails event-without-closure-reason 'must carry the closure reason of the move, and only for a move to closed \(APP-039, APP-088\)' \
+  'd = rj(ED); del d["data"]["closureReason"]; wj(ED, d)'
+case_fails event-with-another-closure-reason 'must carry the closure reason of the move, and only for a move to closed \(APP-039, APP-088\)' \
+  'd = rj(EC); d["data"]["closureReason"] = "abandoned"; wj(EC, d)'
+
+# What the applicant sees once a request expired (APP-081).
+case_fails expired-deadline-shown-as-open 'shows the deadline of request .* as to meet, but the request is expired \(APP-081\)' \
+  'd = rj(IR); f = d["files"][1]; f["stateHistory"].pop(); f["state"] = "information-requested"; f["clocks"][0]["changes"].pop()
+del d["contactAttempts"]; q = d["requests"][1]
+d["projections"][1].update(label="action-needed", since=q["openedAt"], updatedAt=q["expiredAt"], actionNeeded={"requestId": q["id"], "items": [i["questionId"] for i in q["items"]], "deadline": q["deadline"]["date"], "howToRespond": "https://aide.example.org/etat"})
+wj(IR, d); import os; os.remove(EC)'
 # Staff act on the authority of their role, and the service checks it on every act (APP-070).
 case_fails staff-act-without-authority-check 'without a check of its authority \(APP-070\)' \
   'd = rj(IR); d["files"][0]["stateHistory"][2]["actor"].pop("authorityCheckedAt", None); wj(IR, d)'
@@ -275,6 +347,16 @@ case_fails staff-act-without-authority-check 'without a check of its authority \
 # Accepted changes: the check does not refuse what the rules allow.
 case_passes extra-delivered-notification \
   'd = rj(PC); n = dict(d["notifications"][0], id="019c5a00-0007-7000-8000-0000000000aa", kind="reminder", sentAt="2026-03-10T15:00:00Z"); d["notifications"].append(n); wj(PC, d)'
+case_passes expired-deadline-shown-as-passed \
+  'd = rj(IR); f = d["files"][1]; f["stateHistory"].pop(); f["state"] = "information-requested"; f["clocks"][0]["changes"].pop()
+del d["contactAttempts"]; q = d["requests"][1]
+d["projections"][1].update(label="action-needed", since=q["openedAt"], updatedAt=q["expiredAt"], actionNeeded={"requestId": q["id"], "items": [i["questionId"] for i in q["items"]], "deadline": q["deadline"]["date"], "deadlinePassed": True, "howToRespond": "https://aide.example.org/contact"})
+wj(IR, d); import os; os.remove(EC)'
+case_passes contact-attempt-sent-on-another-channel \
+  'd = rj(IR); n = [n for n in d["notifications"] if n["id"] == "019c5a00-0007-7000-8000-000000000009"][0]; n["deliveryStatus"] = "sent"; wj(IR, d)'
+case_passes closed-as-inadmissible \
+  'd = rj(DU); h = d["files"][0]["stateHistory"][-1]; h.update(reason="closed-as-inadmissible", closureReason="inadmissible", closureBasis={"uri": "https://www.example.org/program-rules#s2", "citation": "Program rules, s. 2"}); del h["duplicateOfFileId"]; wj(DU, d)
+e = rj(ED); e["data"].update(reason="closed-as-inadmissible", closureReason="inadmissible"); wj(ED, e)'
 case_passes registration-notice-before-acknowledgment \
   'd = rj(PC); k = dict(d["acknowledgments"][0], id="019c5a00-0004-7000-8000-0000000000aa", kind="registration-notice")
 for x in ("handlingBodyPartyId", "handlingContact", "serviceStandard", "statusUri"): k.pop(x, None)

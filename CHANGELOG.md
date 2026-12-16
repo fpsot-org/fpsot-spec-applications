@@ -6,6 +6,35 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- The class `ProfileDefaults` of `model/applications.yaml` is now `ApplicationProfileDefaults`, so that it no longer clashes with the profile classes of other FPSOT models. A tool or a model that names `ProfileDefaults` must use the new name; the profile files themselves do not change (APP-014).
+- A move to `closed` must carry a `closureReason`: `no-response`, `inadmissible`, `duplicate` or `abandoned` (APP-030, APP-039). A closed file without a reason, which was valid, is now refused. `closed` now means closed without a decision on the merits; the closing for no response of APP-057 is the reason `no-response`.
+- A contact attempt on another channel than the notice of the request counts under APP-057 only once its notification is `sent` or `delivered`. One that is still `pending`, which counted before, is now refused.
+
+### Changed
+
+- `DeliveryStatus` gains `sent`: the channel or its carrier accepted the notification, and no confirmation of delivery came yet. APP-087 says when each of the four statuses applies; `pending` now means that the channel has not taken the notification yet.
+- APP-031 lets a file move to `closed` from `submitted` and from `in-review` for the reasons `inadmissible`, `duplicate` and `abandoned`; from `information-requested` it closes only for `no-response`.
+- APP-081: once the request that moved the file to `information-requested` expired, the projection keeps `action-needed`, marks the deadline as passed with the new slot `ActionNeeded.deadlinePassed`, and `howToRespond` leads to a way to reach the body.
+- APP-042 seals the receipt record and the copy of the form version as one package, such as an ASiC-E container of LOG-010.
+- The event `org.fpsot.applications.file.changed` carries the optional `closureReason` of a move to `closed` (APP-088).
+- The Démarche Numérique state `sans_suite` maps to `closed` with the reason `abandoned` or `inadmissible`, no longer approximately.
+- The France comparison row of APP-054 cites an archived edition of the code des relations entre le public et l'administration that holds article L231-4 and its exceptions.
+- The model imports release v0.2.0 of the data types model, release v0.3.0 of the decisions model and release v0.1.2 of the party model; their copies replace the files in `model/imports/` unchanged.
+- The model no longer defines its own `JurisdictionCode`, `MonthDay`, `Verification` and `ProfileSource`, and uses the shared definitions of the data types model instead (DAT-090 to DAT-097). The patterns and the codes are the same.
+- `ProfileSource.url` is now optional and `ProfileSource.date` is any non-empty text, as in the shared definition (DAT-097), where the model required an address and a calendar date: a profile source without an address, or dated as its publisher writes it, which the model refused, is now accepted. No rule of this specification requires either; every source of the profiles of this release keeps its address, and every dated one a calendar date. `ProfileSource` also gains the optional `version` of the shared definition.
+- `LegalSource`, which the model takes from the decisions model, now comes from the data types model (DAT-098) and gains its optional `citation`. Every record that was valid stays valid.
+- The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the profiles, the forms, the service declarations and the application files against the LinkML model. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step.
+- The model is version 0.3.0.
+
+### Added
+
+- APP-039, closing: the reason of each move to `closed`; `no-response` only from `information-requested` and under APP-057; a duplicate closed by staff and named in the new slot `StateChange.duplicateOfFileId`; the provision or the rule of the program in the new slot `StateChange.closureBasis` for `inadmissible` and `abandoned`; a closing as an adverse move under APP-052. The enumeration `FileClosureReason` holds the four reasons.
+- The example `examples/duplicate/` of a file closed as a duplicate of the file of `examples/draft-migration/`, with its event and a receipt notification that is `sent`.
+- The checks of APP-039, of the passed deadline of APP-081 and of the `sent` status of APP-057, with 13 broken copies and 3 accepted copies in `examples/test-examples.sh`. The broken copy of a contact attempt that is not confirmed on the channel of the notice now uses `sent`.
+- The state diagrams show the new moves to `closed`.
+
 ## [0.2.0] - 2026-12-08
 
 ### Added

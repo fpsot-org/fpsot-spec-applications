@@ -177,6 +177,7 @@
             "assurance": "verified"
           },
           "reason": "closed-for-no-response",
+          "closureReason": "no-response",
           "requestId": "019c5a00-0005-7000-8000-000000000002",
           "contactAttemptId": "019c5a00-0008-7000-8000-000000000001"
         }

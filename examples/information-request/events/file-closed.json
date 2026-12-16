@@ -12,6 +12,7 @@
     "from": "information-requested",
     "to": "closed",
     "reason": "closed-for-no-response",
+    "closureReason": "no-response",
     "changedAt": "2026-09-16T13:00:00Z"
   }
 }

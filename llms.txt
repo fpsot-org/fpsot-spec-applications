@@ -7,7 +7,7 @@
 - [Overview](spec/en/index.adoc): scope, conformance classes, legal status, owners of the parts and conformance; APP-001 to APP-006.
 - [Jurisdiction profiles](spec/en/profiles.adoc): APP-010 to APP-014.
 - [Forms](spec/en/forms.adoc): APP-020 to APP-025.
-- [Lifecycle](spec/en/lifecycle.adoc): APP-030 to APP-038.
+- [Lifecycle](spec/en/lifecycle.adoc): APP-030 to APP-039.
 - [Receipts and acknowledgments](spec/en/receipts.adoc): APP-040 to APP-046.
 - [Requests for information and clocks](spec/en/requests.adoc): APP-050 to APP-057.
 - [Attachments](spec/en/attachments.adoc): APP-060 to APP-066.
@@ -23,7 +23,7 @@
 - [LinkML model](model/applications.yaml)
 - [Profiles](profiles/)
 - [Event schemas](registry/events/)
-- [Forms](examples/forms/), [service declarations](examples/services/) and application files ([pleasure craft](examples/pleasure-craft/application.json), [request for information](examples/information-request/application.json))
+- [Forms](examples/forms/), [service declarations](examples/services/) and application files ([pleasure craft](examples/pleasure-craft/application.json), [request for information](examples/information-request/application.json), [file closed as a duplicate](examples/duplicate/application.json))
 - [Scenario](examples/features/en/applications.feature)
 - [Lifecycle diagram](diagrams/application-lifecycle-en.svg)
 - [How-to guide: take in applications under the specification](docs/modules/en/pages/index.adoc)

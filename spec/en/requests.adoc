@@ -111,13 +111,13 @@ A program that extends a deadline after an outage can then show why the date mov
 == Closing for no response
 
 [[APP-057]]
-*APP-057.* A service MAY move a file to `closed` only when all of these hold.
+*APP-057.* A service MAY move a file to `closed` for the reason `no-response` only when all of these hold.
 
 * The service declaration allows closing for no response.
 * The deadline of the open request has passed, and the request is `expired`.
 * The file holds a logged contact attempt about the request, made after it opened.
 * That attempt is distinct from the notice of the request, under APP-084.
-* That attempt did not fail, under APP-087, and its channel confirmed delivery or differs from the channel of the notice.
+* That attempt is `delivered`, or it is `sent` on another channel than the notice, under APP-087.
 
 A contact attempt SHOULD come once part of the period has passed, such as half of it.
 A file never closes for silence while the applicant might not know that the body asked.
@@ -136,5 +136,6 @@ The front end tells the applicant before a file closes, under APP-081.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |Unreleased |Ties the closing for no response to its reason, and counts a contact attempt on another channel once it is sent (APP-057).
 |0.1.0 |2026-11-26 |First version.
 |===

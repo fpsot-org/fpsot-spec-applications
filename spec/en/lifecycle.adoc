@@ -6,13 +6,13 @@ It sends a file back to the applicant with a message when something is missing.
 GovStack Registration has four statuses for each role, and no state for a withdrawal.
 This page sets one lifecycle that holds every channel, and keeps the decision out of it.
 
-image::../../diagrams/application-lifecycle-en.svg["State diagram of an application file: a draft becomes submitted, then in review; a request for information moves the file to information requested and back; a decision record moves it to decided; it can be withdrawn before a decision, or closed after an expired request and a logged contact attempt."]
+image::../../diagrams/application-lifecycle-en.svg["State diagram of an application file: a draft becomes submitted, then in review; a request for information moves the file to information requested and back; a decision record moves it to decided; it can be withdrawn before a decision; the body can close it as inadmissible, duplicate or abandoned from submitted or in review, and for no response after an expired request and a logged contact attempt."]
 
 A file starts as a `draft`, and becomes `submitted` when the applicant submits it.
 Staff move it to `in-review`, and a request for information moves it to `information-requested` until the applicant replies.
 Only a decision record moves it to `decided`.
 Before that, the applicant can withdraw it.
-The body can close it after an expired request and a logged contact attempt.
+The body can also close it without a decision on the merits, for a coded reason.
 
 == States
 
@@ -29,7 +29,16 @@ Its `state` MUST be one of these seven values.
 |`information-requested` |A request for information is open, under APP-051.
 |`decided` |A decision record of the decisions specification gives the result.
 |`withdrawn` |The applicant withdrew the application before a decision.
-|`closed` |The body closed the file for no response, under APP-057.
+|`closed` |The body closed the file without a decision on the merits, for a closure reason of the next table, under APP-039.
+|===
+
+[cols="1,3",options="header"]
+|===
+|Closure reason |Meaning
+|`no-response` |The applicant did not answer a request before its deadline, and a logged contact attempt followed, under APP-057.
+|`inadmissible` |A provision bars the body from examining the application, such as a time limit that passed.
+|`duplicate` |Another file of the same subject for the same program holds the same application, under APP-095.
+|`abandoned` |The applicant stopped taking part in a step that the program requires outside a request, and a rule of the program lets the body close the file.
 |===
 
 `decided`, `withdrawn` and `closed` are final.
@@ -48,9 +57,9 @@ The entry holds the new state, the instant, the acting party under APP-071 and a
 |===
 |From |To
 |`draft` |`submitted`, and a draft that the service purges under APP-034 leaves no file
-|`submitted` |`in-review`, `information-requested`, `decided`, `withdrawn`
-|`in-review` |`information-requested`, `decided`, `withdrawn`
-|`information-requested` |`in-review`, `decided` with no adverse outcome, under APP-052, `withdrawn`, `closed`
+|`submitted` |`in-review`, `information-requested`, `decided`, `withdrawn`, `closed` under APP-039
+|`in-review` |`information-requested`, `decided`, `withdrawn`, `closed` under APP-039
+|`information-requested` |`in-review`, `decided` with no adverse outcome, under APP-052, `withdrawn`, `closed` for `no-response`
 |===
 
 The history keeps the age of the file, whatever system holds it later.
@@ -137,10 +146,26 @@ The withdrawal MUST be a move to `withdrawn` under APP-031, and MUST NOT delete 
 The profile and the records schedule decide how long the body keeps a withdrawn file.
 Whether the body may still decide after a withdrawal is a question for counsel.
 
+== Closing
+
+[[APP-039]]
+*APP-039.* A move to `closed` MUST carry a `closureReason` from the table of APP-030.
+Any other move MUST NOT carry one.
+Its reason MUST be `no-response`, under APP-057, exactly when the move leaves `information-requested`.
+A move for `duplicate` MUST be an act of staff, under APP-095, and MUST name the other file in `duplicateOfFileId`.
+A move for `inadmissible` or `abandoned` MUST cite in `closureBasis` the provision or program rule that allows it.
+A move to `closed` is an adverse move under APP-052.
+
+Sometimes the law lets a person contest such a finding.
+It is then a decision, which moves the file to `decided` under APP-032.
+A coded reason lets the body count its closures by reason, as CAS-034 does for cases.
+The file that a duplicate names stays open, and the applicant keeps one file for the need.
+
 == Document history
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |Unreleased |Closes a file for a coded reason (APP-030, APP-031, APP-039).
 |0.1.0 |2026-11-26 |First version.
 |===

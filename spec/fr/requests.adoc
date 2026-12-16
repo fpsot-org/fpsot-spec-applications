@@ -116,13 +116,13 @@ Un programme qui prolonge une échéance après une interruption peut alors mont
 == Fermeture faute de réponse
 
 [[APP-057]]
-*APP-057.* Un service PEUT faire passer un dossier à `closed` seulement quand toutes ces conditions sont remplies.
+*APP-057.* Un service PEUT fermer un dossier pour le motif `no-response` seulement quand toutes ces conditions sont remplies.
 
 * La déclaration de service permet la fermeture faute de réponse.
 * L’échéance de la demande de renseignements ouverte est passée, et elle est `expired`.
 * Le dossier contient une tentative de contact consignée après l’ouverture de la demande de renseignements.
 * Cette tentative est distincte de l’avis de la demande de renseignements, selon APP-084.
-* Cette tentative n’a pas échoué, selon APP-087, et son canal a confirmé la livraison ou diffère du canal de l’avis.
+* Cette tentative est `delivered`, ou elle est `sent` sur un autre canal que celui de l’avis, selon APP-087.
 
 Une tentative de contact DEVRAIT venir une fois écoulée une part du délai, comme la moitié.
 Un dossier ne se ferme jamais pour cause de silence tant que la personne pourrait ignorer la demande de renseignements.
@@ -141,5 +141,6 @@ L’interface utilisateur prévient la personne avant la fermeture d’un dossie
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |Non publiée |Lie la fermeture faute de réponse à son motif, et compte une tentative de contact sur un autre canal une fois envoyée (APP-057).
 |0.1.0 |2026-11-26 |Première version.
 |===
