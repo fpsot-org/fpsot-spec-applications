@@ -25,7 +25,7 @@ Le site de GovStack n’a pas confirmé le libellé de la version 1.0.1, qui est
 |`PENDING` |`submitted`, `in-review` |GovStack a un seul statut pour les deux.
 |`SENDBACK` |`information-requested` |Une demande de renseignements d’APP-050, dont les éléments sont les champs et les documents marqués.
 |`APPROVED`, `REJECTED` |`decided` |Le résultat reste dans l’enregistrement de décision de DEC-040.
-|Aucun |`withdrawn`, `closed` |GovStack n’a ni retrait ni fermeture faute de réponse.
+|Aucun |`withdrawn`, `closed` |GovStack n’a ni retrait ni fermeture sans décision.
 |`eFormId` et `version` |`url` et `version` du formulaire |GovStack ne fixe pas la version au dépôt, alors qu’APP-033 le fait.
 |`documentUrls` |`Attachment` |GovStack ne garde ni condensé, ni taille, ni type, ni état d’analyse.
 |`applicantId` |`ActingParty` |GovStack n’a pas de partie représentée.
@@ -45,7 +45,7 @@ Cette spécification n’en reprend que le modèle, et aucun code.
 |`en_instruction` |`in-review` |
 |`en_construction` avec une correction en attente |`information-requested` |Une correction est un message au motif `incorrect`, `incomplete`, `outdated` ou `complement`, comme dans APP-050.
 |`accepte`, `refuse` |`decided` |Le résultat reste dans l’enregistrement de décision.
-|`sans_suite` |`closed` ou `withdrawn`, approximativement |Un dossier classé sans suite n’a aucune décision, et cette correspondance est donc approximative.
+|`sans_suite` |`closed` avec le motif `abandoned` ou `inadmissible` |Un dossier classé sans suite n’a aucune décision sur le fond, et son motif de fermeture dit pourquoi, selon APP-039.
 |Masqué par l’usager |`withdrawn`, approximativement |Masquer est une action de l’interface, et un retrait est ici un passage d’état qui ne supprime rien.
 |`submitted_revision_id` |`url\|version` sur chaque version du dossier |Démarche Numérique déplace les brouillons ouverts vers chaque révision, alors qu’APP-035 exige une étape explicite.
 |`for_tiers` avec le nom du mandataire |`self-declared` selon APP-072 |Une représentation selon IAM-061 est ici la règle par défaut.
@@ -99,5 +99,6 @@ Leur `subject` est l’identifiant du dossier, et un consommateur peut alors fil
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |2026-12-16 |Fait correspondre `sans_suite` de Démarche Numérique à `closed` avec son motif de fermeture.
 |0.1.0 |2026-11-26 |Première version.
 |===

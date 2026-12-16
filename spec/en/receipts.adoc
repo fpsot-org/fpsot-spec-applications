@@ -46,12 +46,14 @@ The profile states what the received instant proves in its law.
 [[APP-042]]
 *APP-042.* The {term-deploying-body} MUST seal each receipt record under the signed records specification, in a format of LOG-010.
 The id of the receipt record MUST be the id of its seal manifest, under LOG-019.
-The seal MUST cover the receipt record and the copy of the form version of APP-036.
+The seal MUST cover the receipt record and the copy of the form version of APP-036 as one package.
 The seal profile MUST be `seal-log` or higher, under LOG-002.
 A correction MUST be a new receipt record that names the one that it corrects, under LOG-082.
 
 The time stamp of the seal shows when the record existed, under LOG-022.
 The log then proves that nobody moved the received instant later.
+One package has one manifest, so the id of the receipt record names both files at once.
+An ASiC-E container of LOG-010 is such a package.
 
 == Acknowledgment
 
@@ -122,5 +124,6 @@ The same answer for a missing reference stops a person from testing references o
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Seals the receipt record and the form copy as one package (APP-042).
 |0.1.0 |2026-11-26 |First version.
 |===

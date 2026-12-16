@@ -25,7 +25,7 @@ The page of version 1.0.1 on the GovStack site did not confirm its wording, whic
 |`PENDING` |`submitted`, `in-review` |GovStack has one status for both.
 |`SENDBACK` |`information-requested` |A request of APP-050, with the marked fields and documents as its items.
 |`APPROVED`, `REJECTED` |`decided` |The result stays in the decision record of DEC-040.
-|None |`withdrawn`, `closed` |GovStack has no withdrawal and no closing for no response.
+|None |`withdrawn`, `closed` |GovStack has no withdrawal and no closing without a decision.
 |`eFormId` and `version` |`url` and `version` of the form |GovStack does not pin the version on a submission, and APP-033 does.
 |`documentUrls` |`Attachment` |GovStack keeps no digest, size, type or scan state.
 |`applicantId` |`ActingParty` |GovStack has no represented party.
@@ -45,7 +45,7 @@ This specification takes its model only, and no code.
 |`en_instruction` |`in-review` |
 |`en_construction` with a pending correction |`information-requested` |A correction is a message with the reason `incorrect`, `incomplete`, `outdated` or `complement`, as in APP-050.
 |`accepte`, `refuse` |`decided` |The result stays in the decision record.
-|`sans_suite` |`closed` or `withdrawn`, approximately |A file closed with no follow-up has no decision, so this mapping is approximate.
+|`sans_suite` |`closed` with the reason `abandoned` or `inadmissible` |A file closed with no follow-up has no decision on the merits, and its closure reason says why, under APP-039.
 |Hidden by the user |`withdrawn`, approximately |Hiding is an action of the interface, and a withdrawal here is a move that deletes nothing.
 |`submitted_revision_id` |`url\|version` on each file version |Démarche Numérique moves open drafts to each new revision, and APP-035 asks for an explicit step.
 |`for_tiers` with the name of the mandatary |`self-declared` under APP-072 |A representation of IAM-061 is the default here.
@@ -99,5 +99,6 @@ Their `subject` is the id of the file, so a consumer can filter events without r
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Maps `sans_suite` of Démarche Numérique to `closed` with its closure reason.
 |0.1.0 |2026-11-26 |First version.
 |===

@@ -55,6 +55,8 @@ Avisez la personne requérante à son ouverture, selon APP-084.
 Ne rendez aucune décision défavorable tant que la demande de renseignements est ouverte et dans les délais, selon APP-052.
 Après sa fin, n’en rendez aucune avant que la personne en ait eu connaissance, selon APP-052 et APP-053.
 Ne fermez un dossier faute de réponse qu’après l’échéance et une tentative de contact distincte et consignée, selon APP-057.
+Ne le fermez pour un autre motif qu’avec son code, selon APP-039.
+Un doublon nomme l’autre dossier, et un dossier irrecevable ou abandonné cite son fondement.
 
 == Traiter les fichiers
 
@@ -77,5 +79,6 @@ Rédigez des scénarios en anglais et en français, selon APP-102, avec des donn
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |2026-12-16 |Ferme un dossier pour un autre motif avec son code (APP-039).
 |0.1.0 |2026-11-26 |Première version.
 |===

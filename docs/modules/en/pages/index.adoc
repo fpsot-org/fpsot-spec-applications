@@ -53,6 +53,8 @@ Notify the applicant when it opens, under APP-084.
 Decide nothing adverse while the request is open and in time, under APP-052.
 After it ends, decide nothing adverse until the applicant has heard of it, under APP-052 and APP-053.
 Close a file for no response only after an expired deadline and a separate, logged contact attempt, under APP-057.
+Close it for another reason only with its code, under APP-039.
+A duplicate names the other file, and an inadmissible or abandoned file cites its basis.
 
 == Handle files
 
@@ -75,5 +77,6 @@ Write scenarios in English and in French, under APP-102, with synthetic data onl
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Closes a file for another reason with its code (APP-039).
 |0.1.0 |2026-11-26 |First version.
 |===

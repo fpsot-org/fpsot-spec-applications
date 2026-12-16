@@ -1,0 +1,198 @@
+{
+  "files": [
+    {
+      "id": "019c5a00-0001-7000-8000-000000000009",
+      "service": "example-federal-benefit",
+      "reference": "M3KT-7QHD-N",
+      "formUrl": "https://forms.example.org/example-benefit",
+      "formVersion": "1.1.0",
+      "subjectPartyId": "019c5a00-0010-7000-8000-000000000601",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "draft",
+          "at": "2026-09-04T12:40:00Z",
+          "actor": {
+            "actorId": "acct-0d93f1",
+            "role": "applicant",
+            "actingPartyId": "019c5a00-0010-7000-8000-000000000601",
+            "subjectPartyId": "019c5a00-0010-7000-8000-000000000601",
+            "assurance": "verified",
+            "authorityCheckedAt": "2026-09-04T12:40:00Z"
+          },
+          "reason": "draft-started"
+        },
+        {
+          "state": "submitted",
+          "at": "2026-09-04T13:05:00Z",
+          "actor": {
+            "actorId": "acct-0d93f1",
+            "role": "applicant",
+            "actingPartyId": "019c5a00-0010-7000-8000-000000000601",
+            "subjectPartyId": "019c5a00-0010-7000-8000-000000000601",
+            "assurance": "verified",
+            "authorityCheckedAt": "2026-09-04T13:05:00Z"
+          },
+          "reason": "applicant-submitted"
+        },
+        {
+          "state": "closed",
+          "at": "2026-09-08T14:00:00Z",
+          "actor": {
+            "actorId": "staff-2c71d0",
+            "role": "staff",
+            "actingPartyId": "019c5a00-0010-7000-8000-000000000502",
+            "subjectPartyId": "019c5a00-0010-7000-8000-000000000601",
+            "authorityCheckedAt": "2026-09-08T14:00:00Z",
+            "assurance": "verified"
+          },
+          "reason": "closed-as-duplicate",
+          "closureReason": "duplicate",
+          "duplicateOfFileId": "019c5a00-0001-7000-8000-000000000008"
+        }
+      ],
+      "assurance": "verified",
+      "correspondenceLanguage": "en",
+      "languageBasis": "official-languages-choice-en",
+      "handlingBodyPartyId": "019c5a00-0010-7000-8000-000000000300",
+      "draftStartedAt": "2026-09-04T12:40:00Z",
+      "clocks": [
+        {
+          "code": "service-standard",
+          "changes": [
+            {
+              "change": "started",
+              "at": "2026-09-04T13:05:00Z"
+            },
+            {
+              "change": "stopped",
+              "at": "2026-09-08T14:00:00Z"
+            }
+          ]
+        }
+      ],
+      "possibleDuplicateOf": "019c5a00-0001-7000-8000-000000000008",
+      "createdAt": "2026-09-04T12:40:00Z",
+      "updatedAt": "2026-09-08T14:00:00Z"
+    }
+  ],
+  "versions": [
+    {
+      "id": "019c5a00-0002-7000-8000-00000000000a",
+      "fileId": "019c5a00-0001-7000-8000-000000000009",
+      "number": 1,
+      "formUrl": "https://forms.example.org/example-benefit",
+      "formVersion": "1.1.0",
+      "formDigest": {
+        "algorithm": "sha-256",
+        "value": "0fd86abc2a11cccb05ec50ba596b330fa8b992df1bfca9391d09e3d20002be24"
+      },
+      "answers": {
+        "fullName": "Taylor Example",
+        "mailingAddress": "600 Example Lane, Exampletown ON",
+        "householdIncomeTaxYear": "27900.00",
+        "preferredContactChannel": "email"
+      },
+      "answersDigest": {
+        "algorithm": "sha-256",
+        "value": "c47b0a087cc9a4f910a5561502e4552f7f06eb2308095aa0566e8012d7dddd60"
+      },
+      "channel": "digital",
+      "submittedBy": {
+        "actorId": "acct-0d93f1",
+        "role": "applicant",
+        "actingPartyId": "019c5a00-0010-7000-8000-000000000601",
+        "subjectPartyId": "019c5a00-0010-7000-8000-000000000601",
+        "assurance": "verified",
+        "authorityCheckedAt": "2026-09-04T13:05:00Z"
+      },
+      "submittedAt": "2026-09-04T13:05:00Z"
+    }
+  ],
+  "receiptRecords": [
+    {
+      "id": "019c5a00-0003-7000-8000-00000000000a",
+      "fileId": "019c5a00-0001-7000-8000-000000000009",
+      "fileVersionId": "019c5a00-0002-7000-8000-00000000000a",
+      "reference": "M3KT-7QHD-N",
+      "receivedAt": "2026-09-04T13:05:00Z",
+      "receivedLocal": {
+        "localDateTime": "2026-09-04T09:05:00",
+        "timeZone": "America/Toronto"
+      },
+      "receivedPrecision": "second",
+      "channel": "digital",
+      "submitter": {
+        "actorId": "acct-0d93f1",
+        "role": "applicant",
+        "actingPartyId": "019c5a00-0010-7000-8000-000000000601",
+        "subjectPartyId": "019c5a00-0010-7000-8000-000000000601",
+        "assurance": "verified",
+        "authorityCheckedAt": "2026-09-04T13:05:00Z"
+      },
+      "destination": "https://benefit.example.org/apply",
+      "formDigest": {
+        "algorithm": "sha-256",
+        "value": "0fd86abc2a11cccb05ec50ba596b330fa8b992df1bfca9391d09e3d20002be24"
+      },
+      "answersDigest": {
+        "algorithm": "sha-256",
+        "value": "c47b0a087cc9a4f910a5561502e4552f7f06eb2308095aa0566e8012d7dddd60"
+      },
+      "renditionDigest": {
+        "algorithm": "sha-256",
+        "value": "d1546222e20fd8054178cc211172f61faa903a53a01ff1433dc227eb695fdfcc"
+      },
+      "assurance": "verified",
+      "sealProfile": "seal-log",
+      "createdAt": "2026-09-04T13:05:00Z"
+    }
+  ],
+  "acknowledgments": [
+    {
+      "id": "019c5a00-0004-7000-8000-00000000000a",
+      "kind": "acknowledgment",
+      "receiptRecordId": "019c5a00-0003-7000-8000-00000000000a",
+      "fileId": "019c5a00-0001-7000-8000-000000000009",
+      "reference": "M3KT-7QHD-N",
+      "receivedLocal": {
+        "localDateTime": "2026-09-04T09:05:00",
+        "timeZone": "America/Toronto"
+      },
+      "handlingBodyPartyId": "019c5a00-0010-7000-8000-000000000300",
+      "handlingContact": "https://benefit.example.org/contact",
+      "serviceStandard": "P20D",
+      "statusUri": "https://benefit.example.org/status",
+      "language": "en",
+      "sentAt": "2026-09-04T13:05:00Z"
+    }
+  ],
+  "projections": [
+    {
+      "fileId": "019c5a00-0001-7000-8000-000000000009",
+      "label": "closed",
+      "since": "2026-09-08T14:00:00Z",
+      "reference": "M3KT-7QHD-N",
+      "receivedAt": "2026-09-04T13:05:00Z",
+      "handlingBodyPartyId": "019c5a00-0010-7000-8000-000000000300",
+      "serviceStandard": "P20D",
+      "updatedAt": "2026-09-08T14:00:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "019c5a00-0007-7000-8000-000000000011",
+      "fileId": "019c5a00-0001-7000-8000-000000000009",
+      "kind": "receipt",
+      "channel": "email",
+      "recipientRole": "applicant",
+      "language": "en",
+      "template": "receipt-confirmation",
+      "links": [
+        "https://benefit.example.org/status"
+      ],
+      "sentAt": "2026-09-04T13:05:01Z",
+      "deliveryStatus": "sent"
+    }
+  ]
+}

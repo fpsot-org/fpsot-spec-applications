@@ -87,7 +87,7 @@ Elle NE DOIT PAS définir le sien.
 [cols="2,3",options="header"]
 |===
 |Élément |Responsable et règles
-|Instants, heures locales, fuseaux horaires, dates, durées, identifiants, textes multilingues |Types de données : DAT-004 à DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 à DAT-023, DAT-030 à DAT-033, DAT-060 à DAT-066
+|Instants, heures locales, fuseaux horaires, dates, durées, identifiants, textes multilingues, et les définitions communes des modèles |Types de données : DAT-004 à DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 à DAT-023, DAT-030 à DAT-033, DAT-060 à DAT-066, DAT-090 à DAT-098
 |Résultats de décision, faits manquants, enregistrements de décision, étapes de révision et avis |Décisions : DEC-024 à DEC-027, DEC-040 à DEC-046, DEC-057, DEC-061 à DEC-063
 |La personne requérante et la partie représentée en tant que parties |Modèles de données : DMO-040
 |Comptes, représentation, vérification de chaque requête et événement d’audit de l’identité |Identité : IAM-050, IAM-060 à IAM-064, IAM-091
@@ -220,5 +220,6 @@ Elles citent ces versions.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |2026-12-16 |Prend les définitions communes des modèles dans la spécification sur les types de données.
 |0.1.0 |2026-11-26 |Première version.
 |===

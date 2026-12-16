@@ -49,12 +49,14 @@ Le profil indique ce que prouve l’instant de réception dans son droit.
 *APP-042.* L’{term-deploying-body} DOIT cacheter chaque constat de réception selon la spécification sur les documents signés.
 Il DOIT employer un format de LOG-010.
 L’identifiant du constat DOIT être celui de son manifeste de cachet, selon LOG-019.
-Le cachet DOIT couvrir le constat et la copie de la version de formulaire d’APP-036.
+Le cachet DOIT couvrir le constat et la copie de la version de formulaire d’APP-036 comme un seul paquet.
 Le profil de cachet DOIT être `seal-log` ou supérieur, selon LOG-002.
 Une correction DOIT être un nouveau constat qui nomme celui qu’il corrige, selon LOG-082.
 
 L’horodatage du cachet montre quand la donnée existait, selon LOG-022.
 Le journal prouve alors que personne n’a déplacé l’instant de réception par la suite.
+Un seul paquet a un seul manifeste, et l’identifiant du constat nomme donc les deux fichiers à la fois.
+Un conteneur ASiC-E de LOG-010 est un tel paquet.
 
 == Accusé de réception
 
@@ -127,5 +129,6 @@ La même réponse pour un numéro inexistant empêche de tester les numéros un 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |2026-12-16 |Cachette le constat et la copie du formulaire comme un seul paquet (APP-042).
 |0.1.0 |2026-11-26 |Première version.
 |===

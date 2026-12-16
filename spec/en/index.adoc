@@ -83,7 +83,7 @@ It MUST NOT define its own.
 [cols="2,3",options="header"]
 |===
 |Part |Owner and rules
-|Instants, local times, time zones, dates, durations, identifiers, multilingual text |Data types: DAT-004 to DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 to DAT-023, DAT-030 to DAT-033, DAT-060 to DAT-066
+|Instants, local times, time zones, dates, durations, identifiers, multilingual text, and the shared definitions of the models |Data types: DAT-004 to DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 to DAT-023, DAT-030 to DAT-033, DAT-060 to DAT-066, DAT-090 to DAT-098
 |Decision results, missing facts, decision records, review steps and notices |Decisions: DEC-024 to DEC-027, DEC-040 to DEC-046, DEC-057, DEC-061 to DEC-063
 |The applicant and the represented party as parties |Data models: DMO-040
 |Accounts, representation, the check of each request and the identity audit event |Identity: IAM-050, IAM-060 to IAM-064, IAM-091
@@ -209,5 +209,6 @@ They cite these versions.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Takes the shared definitions of the models from the data types specification.
 |0.1.0 |2026-11-26 |First version.
 |===

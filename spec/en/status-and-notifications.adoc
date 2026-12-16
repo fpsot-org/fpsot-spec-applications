@@ -33,8 +33,13 @@ Each internal step of a review shows as `in-progress`, so the label changes only
 [[APP-081]]
 *APP-081.* `action-needed` MUST be the only label that asks the applicant to act.
 With it, the projection MUST show what is needed, by when, and how to respond.
-The items MUST be those of the open request.
+The items MUST be those of the request that moved the file to `information-requested`.
 The deadline MUST be the deadline of that request, in the legal time zone.
+Once that request has expired, the projection MUST set `deadlinePassed`.
+Its `howToRespond` MUST then lead to a way to reach the body.
+
+The applicant then sees that the deadline passed, not a date that still seems to count.
+The file keeps that label until the body moves it on, or closes it under APP-057.
 
 [[APP-082]]
 *APP-082.* A projection MUST NOT show a queue, a sub-state, a risk flag, a score or a staff name.
@@ -84,10 +89,14 @@ A known sender and a full domain make phishing harder, without any personal data
 
 [[APP-087]]
 *APP-087.* The service MUST record each notification on the file, with its kind, channel, instant and delivery status.
-It MUST record each delivery failure that the channel reports.
+Its delivery status MUST be `pending` until the channel takes it.
+It MUST be `sent` once the channel or its carrier accepts it.
+It MUST become `delivered` when the channel confirms delivery.
+It MUST become `failed`, with its instant, when the channel reports a failure.
 After a failure, the service SHOULD try another channel on record, such as post or the representative.
 
 The record of delivery is what shows, under APP-057, that the body tried to reach the applicant.
+A letter, and a text message to some numbers, stays `sent`, since nobody confirms that it arrived.
 
 == Events
 
@@ -103,7 +112,7 @@ Each event MUST also be a business event under OBS-070, whose main object is the
 |===
 |Type |When
 |`org.fpsot.applications.receipt.issued` |A submission or a reply created a receipt record.
-|`org.fpsot.applications.file.changed` |A file moved to another state.
+|`org.fpsot.applications.file.changed` |A file moved to another state, with its closure reason for a move to `closed`.
 |`org.fpsot.applications.information-request.changed` |A request opened, was resolved, was cancelled or expired.
 |`org.fpsot.applications.draft.migrated` |A draft moved to a newer form version.
 |`org.fpsot.applications.draft.purged` |The service purged a draft.
@@ -124,5 +133,6 @@ A case system, a fee engine or a register reads the file by its id, with its own
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Shows a passed deadline (APP-081), adds the delivery status `sent` (APP-087), and adds the closure reason to the event of a move (APP-088).
 |0.1.0 |2026-11-26 |First version.
 |===

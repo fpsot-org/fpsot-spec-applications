@@ -39,7 +39,7 @@ Other specs own instants, dates and time zones (DAT), decision results, records 
 
 ## Lifecycle
 
-- An `ApplicationFile` has one of seven states: `draft`, `submitted`, `in-review`, `information-requested`, `decided`, `withdrawn`, `closed`; the last three are final (APP-030).
+- An `ApplicationFile` has one of seven states: `draft`, `submitted`, `in-review`, `information-requested`, `decided`, `withdrawn`, `closed`; the last three are final; `closed` means closed without a decision on the merits, with a closure reason `no-response`, `inadmissible`, `duplicate` or `abandoned` (APP-030).
 - Move only along the table, and add each move to `stateHistory` with instant, acting party and reason code (APP-031).
 - Only a decision record moves a file to `decided`; the entry names it and copies its `resultKind` and `outcome`; `referred` never moves a file to `decided`; a move is adverse unless `decided` with an outcome in `fullGrantOutcomes`; a review after a decision follows DEC-062 and DEC-063 and never reopens the file (APP-032).
 - Keep drafts on the service side by default, or on the device when declared; record `url|version`; drafts survive session expiry; session limits meet WCAG 2.2.1 (APP-033).
@@ -48,12 +48,13 @@ Other specs own instants, dates and time zones (DAT), decision results, records 
 - Before submission show every answer and attachment and ask for confirmation; check the answers against the schema; refuse while an attachment is not `clean`; create the first `FileVersion`, the receipt record and a sealed byte-exact copy of the form version (APP-036).
 - A `FileVersion` never changes; a reply adds a new version that names the previous one; nothing is overwritten (APP-037).
 - An applicant, or a representative whose scope covers it, may withdraw a submitted file; withdrawal is a move, never a deletion (APP-038).
+- A move to `closed`, and only it, carries a `closureReason`; from `information-requested` only `no-response` under APP-057, and `no-response` from nowhere else; `duplicate` is an act of staff that names an open file in `duplicateOfFileId`; `inadmissible` and `abandoned` cite the provision or program rule in `closureBasis`; a closing is adverse under APP-052 (APP-039). A reason that a profile lists in `decisionClosureReasons` goes through a decision record and `decided`, never `closed` (APP-015). During a request, cancel it, move back to `in-review` and close only after the canceled deadline (APP-058).
 
 ## Receipt records and acknowledgments
 
 - Each submission and each reply creates one immutable `ReceiptRecord`: file, version, reference, received instant in UTC to the second with its `receivedPrecision`, local time with the legal time zone, channel, submitter and representative, destination, SHA-256 digests of form, answers, attachments and rendition (APP-040).
 - The received instant is when the submission became accessible in the system of the body, never when someone opened or processed it; for paper, the stamp on arrival; a date-only stamp gives the start of that local day with precision `day`, a stamp to the minute the start of the minute with precision `minute`, everything else `second`; it survives channel and system moves (APP-041).
-- Seal each receipt record under LOG at `seal-log` or higher, its id being the id of its seal manifest; correct by a new record (APP-042).
+- Seal each receipt record under LOG at `seal-log` or higher, its id being the id of its seal manifest; the seal covers the record and the form copy as one package, such as ASiC-E; correct by a new record (APP-042).
 - Send an `Acknowledgment` for each submission, in the language of the file: reference, received time, handling body with contact, expected date or service standard, known missing items with deadlines, how to see the status (APP-043).
 - Should acknowledge at once on a digital channel; otherwise send a notice of registration at once and the acknowledgment within the period of the profile; offer a copy to keep; a revisit never resubmits (APP-044).
 - Reference: eight random Crockford Base32 characters from a cryptographic source plus a mod-37 check character, shown `XXXX-XXXX-C`; never sequential, encodes nothing (APP-045).
@@ -68,7 +69,7 @@ Other specs own instants, dates and time zones (DAT), decision results, records 
 - Each service declares its clocks; each clock change is a file entry with its instant; apply request effects from data (APP-054).
 - Compute each deadline from a `CalendarRule` of the profile and record calendar, version, start, period, raw date and rolled date; never hard-code a calendar; federal holidays include those of the province and place (APP-055).
 - Record each outage as an `OutageWindow` and publish it; apply the extension rule that the program declares, from data, and record it on the deadline (APP-056).
-- Close for no response only when the program allows it, the request expired, and a logged contact attempt, distinct from the notice of the request, did not fail and was delivered or went through another channel than the notice; should come once part of the period has passed (APP-057).
+- Close for `no-response` only when the program allows it, the request expired, and a logged contact attempt, distinct from the notice of the request, was `delivered`, or `sent` on another channel than the notice; should come once part of the period has passed (APP-057).
 
 ## Attachments
 
@@ -91,14 +92,14 @@ Other specs own instants, dates and time zones (DAT), decision results, records 
 ## Status, notifications and events
 
 - The applicant sees a `StatusProjection` with one of seven published labels mapped from the state: `not-sent`, `received`, `in-progress`, `action-needed`, `decision-made`, `withdrawn`, `closed` (APP-080).
-- Only `action-needed` asks the applicant to act, and shows the items, the deadline and how to respond (APP-081).
+- Only `action-needed` asks the applicant to act, and shows the items, the deadline and how to respond, from the request that moved the file; once that request expired, set `deadlinePassed` and point `howToRespond` to a way to reach the body (APP-081).
 - Never show a queue, a sub-state, a risk flag, a score or a staff name; a label must not show the outcome, which comes in the notice of DEC-057; show reference, received instant, handling body and expected date or standard (APP-082).
 - Derive the projection from the file of record on read, or rebuild it in the same transaction as each change, staff changes included; keep no drifting copy (APP-083).
 - Notify on each submission and when a request opens, recording that notice with the request; should notify before its deadline, when a decision is available and before a purge; should not notify a change that keeps the label (APP-084).
 - Notifications hold no decision, reasons, answers or sensitive data, ask for no personal information, carry no attachment and say where to read (APP-085).
 - Links point to a domain of the body, in full, with no redirect or tracking; should come from a sender that the body publishes (APP-086).
-- Record each notification and each delivery failure on the file; should try another channel after a failure (APP-087).
-- Send the five CloudEvents types of `registry/events/` with `subject` the file id and data of ids, codes and instants only, also as business events under OBS-070 (APP-088).
+- Record each notification on the file with its delivery status: `pending` until the channel takes it, `sent` once the channel or carrier accepts it, `delivered` on confirmation, `failed` with its instant on a reported failure; should try another channel after a failure (APP-087).
+- Send the five CloudEvents types of `registry/events/` with `subject` the file id and data of ids, codes and instants only, the closure reason included for a move to `closed`, also as business events under OBS-070 (APP-088).
 
 ## Channels
 

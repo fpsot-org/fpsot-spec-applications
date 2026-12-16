@@ -109,6 +109,18 @@ A service declaration MAY lower the size limit or narrow the types of a field.
 It MAY raise the size limit of a field when the program needs larger files, and it states why.
 It MUST NOT choose another digest algorithm.
 
+== Closures that a person may contest
+
+[[APP-015]]
+*APP-015.* A law may let a person contest a finding that a file is inadmissible, a duplicate or abandoned.
+A profile under such a law MUST list that reason in `decisionClosureReasons`.
+A file of a program under that profile MUST then move to `decided` for that reason, under APP-032.
+It MUST NOT move to `closed` for it.
+
+The finding is then a decision, with its notice and its recourse.
+No profile of this release lists a reason, since the research read no such rule.
+The check `examples/check-examples.py` refuses a move to `closed` for a listed reason.
+
 == References
 
 === Informative
@@ -122,5 +134,6 @@ It MUST NOT choose another digest algorithm.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.3.0 |2026-12-16 |Lists the closure reasons that a law lets a person contest (APP-015).
 |0.1.0 |2026-11-26 |First version.
 |===

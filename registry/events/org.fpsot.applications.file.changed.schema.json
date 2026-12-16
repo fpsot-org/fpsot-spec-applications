@@ -49,6 +49,16 @@
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
       "description": "The reason code of the move (APP-031)."
     },
+    "closureReason": {
+      "type": "string",
+      "enum": [
+        "no-response",
+        "inadmissible",
+        "duplicate",
+        "abandoned"
+      ],
+      "description": "Why the body closed the file, for a move to closed (APP-039)."
+    },
     "decisionRecordId": {
       "type": "string",
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
