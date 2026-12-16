@@ -167,6 +167,6 @@ A file in `information-requested` closes for another reason only by the path of 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Closes a file for a coded reason, and a duplicate only against an open file (APP-030, APP-031, APP-039).
+|0.3.0 |2026-12-16 |Closes a file for a coded reason, and a duplicate only against an open file (APP-030, APP-031, APP-039).
 |0.1.0 |2026-11-26 |First version.
 |===

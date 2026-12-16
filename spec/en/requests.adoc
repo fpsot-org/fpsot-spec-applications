@@ -145,6 +145,6 @@ The check `examples/check-examples.py` refuses an earlier closing.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Ties the closing for no response to its reason, and counts a contact attempt on another channel once it is sent (APP-057). Sets how a file closes for another reason while a request is open (APP-058).
+|0.3.0 |2026-12-16 |Ties the closing for no response to its reason, and counts a contact attempt on another channel once it is sent (APP-057). Sets how a file closes for another reason while a request is open (APP-058).
 |0.1.0 |2026-11-26 |First version.
 |===

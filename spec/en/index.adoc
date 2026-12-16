@@ -209,6 +209,6 @@ They cite these versions.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Takes the shared definitions of the models from the data types specification.
+|0.3.0 |2026-12-16 |Takes the shared definitions of the models from the data types specification.
 |0.1.0 |2026-11-26 |First version.
 |===

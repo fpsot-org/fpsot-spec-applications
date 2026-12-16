@@ -220,6 +220,6 @@ Elles citent ces versions.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Prend les définitions communes des modèles dans la spécification sur les types de données.
+|0.3.0 |2026-12-16 |Prend les définitions communes des modèles dans la spécification sur les types de données.
 |0.1.0 |2026-11-26 |Première version.
 |===

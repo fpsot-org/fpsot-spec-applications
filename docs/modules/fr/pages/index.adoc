@@ -79,6 +79,6 @@ Rédigez des scénarios en anglais et en français, selon APP-102, avec des donn
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Ferme un dossier pour un autre motif avec son code (APP-039).
+|0.3.0 |2026-12-16 |Ferme un dossier pour un autre motif avec son code (APP-039).
 |0.1.0 |2026-11-26 |Première version.
 |===

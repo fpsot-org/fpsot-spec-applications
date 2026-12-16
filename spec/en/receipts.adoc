@@ -124,6 +124,6 @@ The same answer for a missing reference stops a person from testing references o
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Seals the receipt record and the form copy as one package (APP-042).
+|0.3.0 |2026-12-16 |Seals the receipt record and the form copy as one package (APP-042).
 |0.1.0 |2026-11-26 |First version.
 |===

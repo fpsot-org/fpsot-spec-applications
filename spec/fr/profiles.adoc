@@ -137,6 +137,6 @@ Le contrôle `examples/check-examples.py` refuse un passage à `closed` pour un 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Énumère les motifs de fermeture qu’une loi permet de contester (APP-015).
+|0.3.0 |2026-12-16 |Énumère les motifs de fermeture qu’une loi permet de contester (APP-015).
 |0.1.0 |2026-11-26 |Première version.
 |===

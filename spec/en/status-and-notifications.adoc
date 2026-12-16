@@ -133,6 +133,6 @@ A case system, a fee engine or a register reads the file by its id, with its own
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Shows a passed deadline (APP-081), adds the delivery status `sent` (APP-087), and adds the closure reason to the event of a move (APP-088).
+|0.3.0 |2026-12-16 |Shows a passed deadline (APP-081), adds the delivery status `sent` (APP-087), and adds the closure reason to the event of a move (APP-088).
 |0.1.0 |2026-11-26 |First version.
 |===

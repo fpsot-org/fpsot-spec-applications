@@ -134,6 +134,6 @@ The check `examples/check-examples.py` refuses a move to `closed` for a listed r
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Lists the closure reasons that a law lets a person contest (APP-015).
+|0.3.0 |2026-12-16 |Lists the closure reasons that a law lets a person contest (APP-015).
 |0.1.0 |2026-11-26 |First version.
 |===

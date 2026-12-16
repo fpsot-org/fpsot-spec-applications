@@ -99,6 +99,6 @@ Their `subject` is the id of the file, so a consumer can filter events without r
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Maps `sans_suite` of Démarche Numérique to `closed` with its closure reason.
+|0.3.0 |2026-12-16 |Maps `sans_suite` of Démarche Numérique to `closed` with its closure reason.
 |0.1.0 |2026-11-26 |First version.
 |===

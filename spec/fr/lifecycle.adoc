@@ -169,6 +169,6 @@ Un dossier en `information-requested` ne se ferme pour un autre motif que par le
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Ferme un dossier pour un motif codé, et un doublon seulement par rapport à un dossier ouvert (APP-030, APP-031, APP-039).
+|0.3.0 |2026-12-16 |Ferme un dossier pour un motif codé, et un doublon seulement par rapport à un dossier ouvert (APP-030, APP-031, APP-039).
 |0.1.0 |2026-11-26 |Première version.
 |===

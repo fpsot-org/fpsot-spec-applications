@@ -129,6 +129,6 @@ La même réponse pour un numéro inexistant empêche de tester les numéros un 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Cachette le constat et la copie du formulaire comme un seul paquet (APP-042).
+|0.3.0 |2026-12-16 |Cachette le constat et la copie du formulaire comme un seul paquet (APP-042).
 |0.1.0 |2026-11-26 |Première version.
 |===

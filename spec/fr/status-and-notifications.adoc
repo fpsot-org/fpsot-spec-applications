@@ -134,6 +134,6 @@ Il le fait avec sa propre autorisation.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Montre une échéance passée (APP-081), ajoute l’état de livraison `sent` (APP-087), et ajoute le motif de fermeture à l’événement d’un passage (APP-088).
+|0.3.0 |2026-12-16 |Montre une échéance passée (APP-081), ajoute l’état de livraison `sent` (APP-087), et ajoute le motif de fermeture à l’événement d’un passage (APP-088).
 |0.1.0 |2026-11-26 |Première version.
 |===
