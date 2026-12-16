@@ -154,20 +154,21 @@ La question de savoir si l’organisme peut encore décider après un retrait re
 *APP-039.* Un passage à `closed` DOIT porter un `closureReason` du tableau d’APP-030.
 Tout autre passage NE DOIT PAS en porter.
 Son motif DOIT être `no-response`, selon APP-057, exactement quand le passage quitte `information-requested`.
-Un passage pour `duplicate` DOIT être un acte du personnel, selon APP-095, et DOIT nommer l’autre dossier dans `duplicateOfFileId`.
+Un passage pour `duplicate` DOIT être un acte du personnel, selon APP-095, et DOIT nommer un dossier ouvert dans `duplicateOfFileId`.
 Un passage pour `inadmissible` ou `abandoned` DOIT citer dans `closureBasis` la disposition ou la règle du programme qui le permet.
 Un passage à `closed` est un passage défavorable selon APP-052.
 
-Parfois, la loi permet à une personne de contester une telle constatation.
-C’est alors une décision, qui fait passer le dossier à `decided` selon APP-032.
+Un profil énumère les motifs que sa loi permet à une personne de contester, selon APP-015.
+Une telle constatation est une décision, qui fait passer le dossier à `decided` selon APP-032.
 Un motif codé permet de compter les fermetures par motif, comme CAS-034 le fait pour les affaires.
-Le dossier que nomme un doublon reste ouvert, et la personne garde un seul dossier pour son besoin.
+Un dossier ouvert n’est pas dans un état final d’APP-030, et la personne le garde pour son besoin.
+Un dossier en `information-requested` ne se ferme pour un autre motif que par le chemin d’APP-058.
 
 == Historique du document
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Ferme un dossier pour un motif codé (APP-030, APP-031, APP-039).
+|0.3.0 |Non publiée |Ferme un dossier pour un motif codé, et un doublon seulement par rapport à un dossier ouvert (APP-030, APP-031, APP-039).
 |0.1.0 |2026-11-26 |Première version.
 |===

@@ -5,11 +5,11 @@
 ## Specification
 
 - [Overview](spec/en/index.adoc): scope, conformance classes, legal status, owners of the parts and conformance; APP-001 to APP-006.
-- [Jurisdiction profiles](spec/en/profiles.adoc): APP-010 to APP-014.
+- [Jurisdiction profiles](spec/en/profiles.adoc): APP-010 to APP-015.
 - [Forms](spec/en/forms.adoc): APP-020 to APP-025.
 - [Lifecycle](spec/en/lifecycle.adoc): APP-030 to APP-039.
 - [Receipts and acknowledgments](spec/en/receipts.adoc): APP-040 to APP-046.
-- [Requests for information and clocks](spec/en/requests.adoc): APP-050 to APP-057.
+- [Requests for information and clocks](spec/en/requests.adoc): APP-050 to APP-058.
 - [Attachments](spec/en/attachments.adoc): APP-060 to APP-066.
 - [Representation](spec/en/representation.adoc): APP-070 to APP-074.
 - [Status and notifications](spec/en/status-and-notifications.adoc): APP-080 to APP-088.

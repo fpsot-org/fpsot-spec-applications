@@ -112,6 +112,18 @@ Elle PEUT relever la limite de taille d’une question quand le programme exige 
 Elle dit alors pourquoi.
 Elle NE DOIT PAS choisir un autre algorithme de condensé.
 
+== Fermetures qu’une personne peut contester
+
+[[APP-015]]
+*APP-015.* Une loi peut permettre à une personne de contester la constatation qu’un dossier est irrecevable, en double ou abandonné.
+Un profil sous une telle loi DOIT énumérer ce motif dans `decisionClosureReasons`.
+Un dossier d’un programme sous ce profil DOIT alors passer à `decided` pour ce motif, selon APP-032.
+Il NE DOIT PAS passer à `closed` pour ce motif.
+
+La constatation est alors une décision, avec son avis et son recours.
+Aucun profil de cette version n’énumère de motif, puisque la recherche n’a lu aucune telle règle.
+Le contrôle `examples/check-examples.py` refuse un passage à `closed` pour un motif énuméré.
+
 == Références
 
 === Références informatives
@@ -125,5 +137,6 @@ Elle NE DOIT PAS choisir un autre algorithme de condensé.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.3.0 |Non publiée |Énumère les motifs de fermeture qu’une loi permet de contester (APP-015).
 |0.1.0 |2026-11-26 |Première version.
 |===

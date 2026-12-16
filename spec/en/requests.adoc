@@ -123,6 +123,15 @@ A contact attempt SHOULD come once part of the period has passed, such as half o
 A file never closes for silence while the applicant might not know that the body asked.
 The front end tells the applicant before a file closes, under APP-081.
 
+[[APP-058]]
+*APP-058.* A file in `information-requested` MUST NOT close for a reason other than `no-response`.
+To close it as `inadmissible`, `duplicate` or `abandoned`, the body MUST first cancel the request under APP-053.
+The file then moves back to `in-review`.
+Its move to `closed` MUST wait until the deadline of the canceled request ends, since APP-039 makes it adverse.
+
+The applicant keeps the time that the request gave, even when staff find a problem meanwhile.
+The check `examples/check-examples.py` refuses an earlier closing.
+
 == References
 
 === Informative
@@ -136,6 +145,6 @@ The front end tells the applicant before a file closes, under APP-081.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Ties the closing for no response to its reason, and counts a contact attempt on another channel once it is sent (APP-057).
+|0.3.0 |Unreleased |Ties the closing for no response to its reason, and counts a contact attempt on another channel once it is sent (APP-057). Sets how a file closes for another reason while a request is open (APP-058).
 |0.1.0 |2026-11-26 |First version.
 |===

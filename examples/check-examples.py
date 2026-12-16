@@ -527,7 +527,7 @@ def check_examples(model, root, profiles, forms, services):
             if prev_at and h.get("at", "") < prev_at:
                 fail(where, f"file {fid}: entry {i} of the history comes before the entry before it", "APP-031")
             prev_state, prev_at = h.get("state"), h.get("at")
-            check_actor(where, f"file {fid} entry {i}", h.get("actor") or {}, f, svc, later=seen_submitted)
+            check_actor(where, f"file {fid} entry {i}", h.get("actor") or {}, f, svc, later=seen_submitted, at=h.get("at"))
             if h.get("state") == "submitted":
                 seen_submitted = True
             if h.get("state") == "decided":
@@ -539,7 +539,7 @@ def check_examples(model, root, profiles, forms, services):
                     fail(where, f"file {fid} moves to decided without the outcome of its decision record", "APP-032, DEC-024")
             if h.get("state") == "information-requested" and get("requests", h.get("requestId")) is None:
                 fail(where, f"file {fid} moves to information-requested without a request of the examples", "APP-051")
-            check_closure(where, fid, f, h, hist[i - 1].get("state") if i else None, D, get)
+            check_closure(where, fid, f, h, hist[i - 1].get("state") if i else None, D, get, profs)
         if hist and hist[-1].get("state") != f.get("state"):
             fail(where, f"file {fid} is {f.get('state')}, but its history ends at {hist[-1].get('state')}", "APP-031")
         start = f.get("draftStartedAt", "")
@@ -596,7 +596,8 @@ def check_examples(model, root, profiles, forms, services):
         check_digest(where, f"version {vid} formDigest", v.get("formDigest") or {}, raw, "APP-036")
         check_digest(where, f"version {vid} answersDigest", v.get("answersDigest") or {}, jcs(v.get("answers")), "APP-040")
         json_schema_check(v.get("answers"), form.get("schema") or {}, where, f"version {vid} answers", "APP-036, APP-037")
-        check_actor(where, f"version {vid}", v.get("submittedBy") or {}, f, svc, later=(v.get("number") or 1) > 1)
+        check_actor(where, f"version {vid}", v.get("submittedBy") or {}, f, svc, later=(v.get("number") or 1) > 1,
+                    at=v.get("keyedAt") or v.get("submittedAt"))
         n = v.get("number")
         if n and n > 1:
             pv = get("versions", v.get("previousVersionId"))
@@ -722,13 +723,14 @@ def check_examples(model, root, profiles, forms, services):
                 continue
             first = min((h.get("at", "") for h in f.get("stateHistory") or [] if h.get("state") == "submitted"), default=None)
             check_actor(where, f"{kind} {xid}", x.get(key) or {}, f, services.get(f.get("service"), {}),
-                        later=bool(first) and x.get(when, "") > first)
+                        later=bool(first) and x.get(when, "") > first, at=x.get(when))
     check_draft_events(D, get, forms)
     return D
 
 
-def check_actor(where, label, a, f, svc, later=False):
-    """later: the act comes after the submission, so it cannot be self-declared (APP-072)."""
+def check_actor(where, label, a, f, svc, later=False, at=None):
+    """later: the act comes after the submission, so it cannot be self-declared (APP-072).
+    at: the instant of the act; the authorization engine answers before it (APP-070)."""
     if a.get("subjectPartyId") != f.get("subjectPartyId"):
         fail(where, f"{label}: the subject of the act is not the party of the file", "APP-071")
     role = a.get("role")
@@ -736,6 +738,8 @@ def check_actor(where, label, a, f, svc, later=False):
         fail(where, f"{label}: the act names no acting party", "APP-071")
     if role in {"applicant", "representative", "staff"} and not a.get("authorityCheckedAt"):
         fail(where, f"{label}: an act of the role {role} without a check of its authority", "APP-070")
+    if at and a.get("authorityCheckedAt") and instant(a["authorityCheckedAt"]) > instant(at):
+        fail(where, f"{label}: its authority was checked at {a['authorityCheckedAt']}, after the act at {at}", "APP-070")
     if role == "representative" and a.get("assurance") != "self-declared" and not a.get("representationId"):
         fail(where, f"{label}: a representative acts on a representation that the service checked", "APP-070")
     if role == "representative" and a.get("assurance") == "self-declared" and not svc.get("selfDeclaredSubmissions"):
@@ -907,7 +911,7 @@ def check_requests(where, f, svc, profiles, forms, D, get):
                 not contact_problems(c, q, D, get, until=at) for c in attempts)
             if closing:
                 if in_window and after_cancel:
-                    fail(where, f"file {fid} is closed as {h['closureReason']} before the deadline of cancelled request {qid} ended", "APP-039, APP-052, APP-053")
+                    fail(where, f"file {fid} is closed as {h['closureReason']} before the deadline of cancelled request {qid} ended", "APP-039, APP-053, APP-058")
                 elif in_window:
                     fail(where, f"file {fid} is closed as {h['closureReason']} while request {qid} is open and in time", "APP-039, APP-052")
                 elif status in {"expired", "cancelled"} and not heard:
@@ -956,8 +960,9 @@ def contact_problems(ca, q, D, get, until=None):
     return problems
 
 
-def check_closure(where, fid, f, h, before, D, get):
-    """A move to closed carries its reason, and only it does (APP-039)."""
+def check_closure(where, fid, f, h, before, D, get, profs=()):
+    """A move to closed carries its reason, and only it does (APP-039); a reason that a profile lists as
+    contestable moves the file to decided instead (APP-015)."""
     reason = h.get("closureReason")
     if h.get("state") != "closed":
         for k in ("closureReason", "duplicateOfFileId", "closureBasis"):
@@ -967,8 +972,11 @@ def check_closure(where, fid, f, h, before, D, get):
     if not reason:
         fail(where, f"file {fid} moves to closed without a closure reason", "APP-030, APP-039")
         return
+    for prof in profs:
+        if reason in (prof.get("decisionClosureReasons") or []):
+            fail(where, f"file {fid} is closed as {reason}, which profile {prof.get('code')} lets a person contest: the finding moves the file to decided", "APP-015, APP-032")
     if (before == "information-requested") != (reason == "no-response"):
-        fail(where, f"file {fid} is closed from {before} for {reason}: only a file in information-requested closes for no-response, and only for it", "APP-039")
+        fail(where, f"file {fid} is closed from {before} for {reason}: only a file in information-requested closes for no-response, and only for it", "APP-039, APP-058")
     if reason == "duplicate":
         other = get("files", h.get("duplicateOfFileId"))
         if (h.get("actor") or {}).get("role") != "staff":
@@ -978,6 +986,10 @@ def check_closure(where, fid, f, h, before, D, get):
             fail(where, f"file {fid} is closed as a duplicate without another file of the same subject and program", "APP-039")
         elif any(x.get("state") == "closed" and x.get("closureReason") == "duplicate" for x in other.get("stateHistory") or []):
             fail(where, f"file {fid} is closed as a duplicate of a file that is itself closed as a duplicate", "APP-039")
+        else:
+            then = [x.get("state") for x in other.get("stateHistory") or [] if x.get("at", "") <= h.get("at", "")]
+            if then and then[-1] in FINAL:
+                fail(where, f"file {fid} is closed as a duplicate of a file that is {then[-1]}, not open", "APP-039")
     elif h.get("duplicateOfFileId"):
         fail(where, f"file {fid} names duplicateOfFileId for the reason {reason}", "APP-039")
     if reason in ("inadmissible", "abandoned") and not (h.get("closureBasis") or {}).get("uri"):

@@ -48,7 +48,7 @@ Other specs own instants, dates and time zones (DAT), decision results, records 
 - Before submission show every answer and attachment and ask for confirmation; check the answers against the schema; refuse while an attachment is not `clean`; create the first `FileVersion`, the receipt record and a sealed byte-exact copy of the form version (APP-036).
 - A `FileVersion` never changes; a reply adds a new version that names the previous one; nothing is overwritten (APP-037).
 - An applicant, or a representative whose scope covers it, may withdraw a submitted file; withdrawal is a move, never a deletion (APP-038).
-- A move to `closed`, and only it, carries a `closureReason`; from `information-requested` only `no-response` under APP-057, and `no-response` from nowhere else; `duplicate` is an act of staff that names the other file in `duplicateOfFileId`; `inadmissible` and `abandoned` cite the provision or program rule in `closureBasis`; a closing is adverse under APP-052; a finding that the law makes a decision goes through a decision record and `decided` (APP-039).
+- A move to `closed`, and only it, carries a `closureReason`; from `information-requested` only `no-response` under APP-057, and `no-response` from nowhere else; `duplicate` is an act of staff that names an open file in `duplicateOfFileId`; `inadmissible` and `abandoned` cite the provision or program rule in `closureBasis`; a closing is adverse under APP-052 (APP-039). A reason that a profile lists in `decisionClosureReasons` goes through a decision record and `decided`, never `closed` (APP-015). During a request, cancel it, move back to `in-review` and close only after the canceled deadline (APP-058).
 
 ## Receipt records and acknowledgments
 

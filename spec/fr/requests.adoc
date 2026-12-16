@@ -128,6 +128,15 @@ Une tentative de contact DEVRAIT venir une fois écoulée une part du délai, co
 Un dossier ne se ferme jamais pour cause de silence tant que la personne pourrait ignorer la demande de renseignements.
 L’interface utilisateur prévient la personne avant la fermeture d’un dossier, selon APP-081.
 
+[[APP-058]]
+*APP-058.* Un dossier en `information-requested` NE DOIT PAS se fermer pour un autre motif que `no-response`.
+Pour le fermer comme `inadmissible`, `duplicate` ou `abandoned`, l’organisme DOIT d’abord annuler la demande de renseignements selon APP-053.
+Le dossier revient alors à `in-review`.
+Son passage à `closed` DOIT attendre la fin de l’échéance de la demande annulée, puisque APP-039 le rend défavorable.
+
+La personne garde le délai que la demande lui donnait, même si le personnel trouve un problème entre-temps.
+Le contrôle `examples/check-examples.py` refuse une fermeture plus hâtive.
+
 == Références
 
 === Références informatives
@@ -141,6 +150,6 @@ L’interface utilisateur prévient la personne avant la fermeture d’un dossie
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.3.0 |Non publiée |Lie la fermeture faute de réponse à son motif, et compte une tentative de contact sur un autre canal une fois envoyée (APP-057).
+|0.3.0 |Non publiée |Lie la fermeture faute de réponse à son motif, et compte une tentative de contact sur un autre canal une fois envoyée (APP-057). Fixe comment un dossier se ferme pour un autre motif pendant une demande ouverte (APP-058).
 |0.1.0 |2026-11-26 |Première version.
 |===

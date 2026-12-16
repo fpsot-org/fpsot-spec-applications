@@ -309,9 +309,9 @@ case_fails closed-on-pending-other-channel 'contact attempt that the channel has
 # Closure reasons (APP-030, APP-039, APP-052).
 case_fails closed-without-reason 'moves to closed without a closure reason \(APP-030, APP-039\)' \
   'd = rj(IR); del d["files"][1]["stateHistory"][-1]["closureReason"]; wj(IR, d)'
-case_fails no-response-without-request 'closed from submitted for no-response: only a file in information-requested closes for no-response, and only for it \(APP-039\)' \
+case_fails no-response-without-request 'closed from submitted for no-response: only a file in information-requested closes for no-response, and only for it \(APP-039, APP-058\)' \
   'd = rj(DU); h = d["files"][0]["stateHistory"][-1]; h["closureReason"] = "no-response"; del h["duplicateOfFileId"]; wj(DU, d)'
-case_fails duplicate-from-information-requested 'closed from information-requested for duplicate: only a file in information-requested closes for no-response, and only for it \(APP-039\)' \
+case_fails duplicate-from-information-requested 'closed from information-requested for duplicate: only a file in information-requested closes for no-response, and only for it \(APP-039, APP-058\)' \
   'd = rj(IR); h = d["files"][1]["stateHistory"][-1]; h["closureReason"] = "duplicate"; h["duplicateOfFileId"] = d["files"][0]["id"]; wj(IR, d)'
 case_fails duplicate-without-other-file 'closed as a duplicate without another file of the same subject and program \(APP-039\)' \
   'd = rj(DU); del d["files"][0]["stateHistory"][-1]["duplicateOfFileId"]; wj(DU, d)'
@@ -323,12 +323,27 @@ case_fails inadmissible-without-basis 'closed as inadmissible without the provis
   'd = rj(DU); h = d["files"][0]["stateHistory"][-1]; h["closureReason"] = "inadmissible"; del h["duplicateOfFileId"]; wj(DU, d)'
 case_fails reason-on-another-move 'moves to submitted with closureReason, which only a move to closed carries \(APP-039\)' \
   'd = rj(DU); d["files"][0]["stateHistory"][1]["closureReason"] = "duplicate"; wj(DU, d)'
-case_fails abandoned-before-cancelled-deadline 'closed as abandoned before the deadline of cancelled request .* \(APP-039, APP-052, APP-053\)' \
+case_fails abandoned-before-cancelled-deadline 'closed as abandoned before the deadline of cancelled request .* \(APP-039, APP-053, APP-058\)' \
   'd = rj(IR); f = d["files"][0]; h = f["stateHistory"]; st = h[-2]["actor"]
 h[-1] = {"state": "in-review", "at": "2026-05-26T13:00:00Z", "actor": st, "reason": "request-cancelled", "requestId": "019c5a00-0005-7000-8000-000000000001"}
 h.append({"state": "closed", "at": "2026-05-27T13:00:00Z", "actor": st, "reason": "closed-as-abandoned", "closureReason": "abandoned", "closureBasis": {"uri": "https://www.example.org/program-rules#s4"}})
 f["state"] = "closed"; d["projections"][0]["label"] = "closed"
 q = d["requests"][0]; q["status"] = "cancelled"; q["cancelledAt"] = "2026-05-26T13:00:00Z"; q["cancelReason"] = "no-longer-needed"; del q["resolvedAt"]; del q["resolvedByVersionId"]; wj(IR, d)'
+# A file found inadmissible, a duplicate or abandoned during a request closes only after the cancel and
+# the canceled deadline (APP-058); a duplicate names an open file (APP-039); a reason that a profile
+# lets a person contest moves the file to decided (APP-015).
+case_passes abandoned-after-cancelled-deadline \
+  'd = rj(IR); f = d["files"][0]; h = f["stateHistory"]; st = h[-2]["actor"]
+h[-1] = {"state": "in-review", "at": "2026-05-26T13:00:00Z", "actor": st, "reason": "request-cancelled", "requestId": "019c5a00-0005-7000-8000-000000000001"}
+h.append({"state": "closed", "at": "2026-06-26T13:00:00Z", "actor": st, "reason": "closed-as-abandoned", "closureReason": "abandoned", "closureBasis": {"uri": "https://www.example.org/program-rules#s4"}})
+f["state"] = "closed"; d["projections"][0]["label"] = "closed"
+q = d["requests"][0]; q["status"] = "cancelled"; q["cancelledAt"] = "2026-05-26T13:00:00Z"; q["cancelReason"] = "no-longer-needed"; del q["resolvedAt"]; del q["resolvedByVersionId"]; wj(IR, d)'
+case_fails duplicate-of-withdrawn-file 'closed as a duplicate of a file that is withdrawn, not open \(APP-039\)' \
+  'd = rj(DM); f = d["files"][0]; a = dict(f["stateHistory"][-1]["actor"]); f["stateHistory"].append({"state": "withdrawn", "at": "2026-09-05T10:00:00Z", "actor": a, "reason": "applicant-withdrew"}); f["state"] = "withdrawn"; wj(DM, d)'
+case_fails contestable-reason-closed 'closed as duplicate, which profile core lets a person contest: the finding moves the file to decided \(APP-015, APP-032\)' \
+  'd = ry("profiles/core.yaml"); d["decisionClosureReasons"] = ["duplicate"]; wy("profiles/core.yaml", d)'
+case_fails authority-checked-after-act 'its authority was checked at 2027-01-01T00:00:00Z, after the act at .* \(APP-070\)' \
+  'd = rj(IR); d["files"][0]["stateHistory"][2]["actor"]["authorityCheckedAt"] = "2027-01-01T00:00:00Z"; wj(IR, d)'
 case_fails event-without-closure-reason 'must carry the closure reason of the move, and only for a move to closed \(APP-039, APP-088\)' \
   'd = rj(ED); del d["data"]["closureReason"]; wj(ED, d)'
 case_fails event-with-another-closure-reason 'must carry the closure reason of the move, and only for a move to closed \(APP-039, APP-088\)' \

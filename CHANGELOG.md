@@ -11,10 +11,11 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The class `ProfileDefaults` of `model/applications.yaml` is now `ApplicationProfileDefaults`, so that it no longer clashes with the profile classes of other FPSOT models. A tool or a model that names `ProfileDefaults` must use the new name; the profile files themselves do not change (APP-014).
 - A move to `closed` must carry a `closureReason`: `no-response`, `inadmissible`, `duplicate` or `abandoned` (APP-030, APP-039). A closed file without a reason, which was valid, is now refused. `closed` now means closed without a decision on the merits; the closing for no response of APP-057 is the reason `no-response`.
 - A contact attempt on another channel than the notice of the request counts under APP-057 only once its notification is `sent` or `delivered`. One that is still `pending`, which counted before, is now refused.
+- `DeliveryStatus` gains `sent`: the channel or its carrier accepted the notification, and no confirmation of delivery came yet. APP-087 says when each of the four statuses applies. `pending` now means that the channel has not taken the notification yet; under release 0.2.0 and integrations 0.1.0 it also held a letter or an international text message that the carrier had accepted. A stored `pending` notification therefore changes meaning, and a `pending` letter no longer counts as a contact attempt under APP-057. A body that upgrades reads each `pending` notification again from its channel and records `sent` where the channel took it; or it keeps it `pending` and does not count it.
+- A move to `closed` for `duplicate` must name an open file in `duplicateOfFileId` (APP-039). A duplicate of a file that was `withdrawn`, `decided` or `closed` at the time, which the check accepted, is now refused.
 
 ### Changed
 
-- `DeliveryStatus` gains `sent`: the channel or its carrier accepted the notification, and no confirmation of delivery came yet. APP-087 says when each of the four statuses applies; `pending` now means that the channel has not taken the notification yet.
 - APP-031 lets a file move to `closed` from `submitted` and from `in-review` for the reasons `inadmissible`, `duplicate` and `abandoned`; from `information-requested` it closes only for `no-response`.
 - APP-081: once the request that moved the file to `information-requested` expired, the projection keeps `action-needed`, marks the deadline as passed with the new slot `ActionNeeded.deadlinePassed`, and `howToRespond` leads to a way to reach the body.
 - APP-042 seals the receipt record and the copy of the form version as one package, such as an ASiC-E container of LOG-010.
@@ -34,6 +35,10 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The example `examples/duplicate/` of a file closed as a duplicate of the file of `examples/draft-migration/`, with its event and a receipt notification that is `sent`.
 - The checks of APP-039, of the passed deadline of APP-081 and of the `sent` status of APP-057, with 13 broken copies and 3 accepted copies in `examples/test-examples.sh`. The broken copy of a contact attempt that is not confirmed on the channel of the notice now uses `sent`.
 - The state diagrams show the new moves to `closed`.
+- APP-015: a profile lists in the new slot `ApplicationProfile.decisionClosureReasons` each closure reason whose finding its law lets a person contest; a file for such a reason moves to `decided` under APP-032, never to `closed`. No profile of this release lists one.
+- APP-058: a file in `information-requested` closes for a reason other than `no-response` only after the body cancels the request, the file moves back to `in-review`, and the deadline of the canceled request ends. The check already refused an earlier closing; the rule now says so.
+- `examples/check-examples.py` refuses an act whose `authorityCheckedAt` comes after the act (APP-070), as the case check does under CAS-110; for a paper version the act is the keying.
+- Four more test cases: a closing after the deadline of a canceled request, which passes; a duplicate of a withdrawn file; a duplicate closed for a reason that a profile lists as contestable; an authority checked after the act.
 
 ## [0.2.0] - 2026-12-08
 

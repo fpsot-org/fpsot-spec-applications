@@ -152,20 +152,21 @@ Whether the body may still decide after a withdrawal is a question for counsel.
 *APP-039.* A move to `closed` MUST carry a `closureReason` from the table of APP-030.
 Any other move MUST NOT carry one.
 Its reason MUST be `no-response`, under APP-057, exactly when the move leaves `information-requested`.
-A move for `duplicate` MUST be an act of staff, under APP-095, and MUST name the other file in `duplicateOfFileId`.
+A move for `duplicate` MUST be an act of staff, under APP-095, and MUST name an open file in `duplicateOfFileId`.
 A move for `inadmissible` or `abandoned` MUST cite in `closureBasis` the provision or program rule that allows it.
 A move to `closed` is an adverse move under APP-052.
 
-Sometimes the law lets a person contest such a finding.
-It is then a decision, which moves the file to `decided` under APP-032.
+A profile lists the reasons that its law lets a person contest, under APP-015.
+Such a finding is a decision, which moves the file to `decided` under APP-032.
 A coded reason lets the body count its closures by reason, as CAS-034 does for cases.
-The file that a duplicate names stays open, and the applicant keeps one file for the need.
+An open file is not in a final state of APP-030, and the applicant keeps it for the need.
+A file in `information-requested` closes for another reason only by the path of APP-058.
 
 == Document history
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.3.0 |Unreleased |Closes a file for a coded reason (APP-030, APP-031, APP-039).
+|0.3.0 |Unreleased |Closes a file for a coded reason, and a duplicate only against an open file (APP-030, APP-031, APP-039).
 |0.1.0 |2026-11-26 |First version.
 |===

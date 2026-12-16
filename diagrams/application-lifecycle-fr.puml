@@ -11,11 +11,11 @@ submitted --> in_review : début de l’examen
 submitted --> information_requested : demande de renseignements
 submitted --> decided : enregistrement de décision
 submitted --> withdrawn : retrait
-submitted --> closed : irrecevable, en double ou abandonnée
+submitted --> closed : irrecevable, en double ou abandonné
 in_review --> information_requested : demande de renseignements
 in_review --> decided : enregistrement de décision
 in_review --> withdrawn : retrait
-in_review --> closed : irrecevable, en double ou abandonnée
+in_review --> closed : irrecevable, en double ou abandonné
 information_requested --> in_review : réponse ou annulation
 information_requested --> decided : enregistrement de décision non défavorable
 information_requested --> withdrawn : retrait
